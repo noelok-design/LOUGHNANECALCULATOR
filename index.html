@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loughnane Concrete Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .calculator-box {
+      max-width: 500px;
+      margin: 2rem auto;
+      background: #ffffff;
+      padding: 20px 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .calculator-box img {
+      display: block;
+      margin: 0 auto 15px;
+      max-width: 260px;
+      height: auto;
+    }
+
+    .calculator-box h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #003399; /* Blue */
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #003399;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+      background: #fafafa;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      background: #003399;
+      color: #fff;
+      padding: 12px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 4px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #ff7f00; /* Orange */
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 12px;
+      background: #eef3ff;
+      border: 1px solid #d0d8f0;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: bold;
+      color: #003399;
+    }
+
+    @media (max-width: 600px) {
+      .calculator-box {
+        margin: 1rem;
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator-box">
+    <img src="images/loughnane-logo.png" alt="Loughnane Concrete & Quarries Logo">
+    <h2>Concrete Calculator</h2>
+
+    <label for="shape">Select Shape:</label>
+    <select id="shape">
+      <option value="slab">Slab</option>
+      <option value="footing">Footing</option>
+      <option value="column">Circular Column</option>
+      <option value="wall">Wall</option>
+    </select>
+
+    <div id="inputs"></div>
+
+    <button onclick="calculate()">Calculate Volume</button>
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    const inputsDiv = document.getElementById('inputs');
+    const shapeSelect = document.getElementById('shape');
+    const resultDiv = document.getElementById('result');
+
+    function renderInputs() {
+      const shape = shapeSelect.value;
+      let html = '';
+      if (shape === 'slab') {
+        html += '<label>Length (m):</label><input type="number" id="length">';
+        html += '<label>Width (m):</label><input type="number" id="width">';
+        html += '<label>Depth (m):</label><input type="number" id="depth">';
+      } else if (shape === 'footing') {
+        html += '<label>Length (m):</label><input type="number" id="length">';
+        html += '<label>Width (m):</label><input type="number" id="width">';
+        html += '<label>Depth (m):</label><input type="number" id="depth">';
+      } else if (shape === 'column') {
+        html += '<label>Diameter (m):</label><input type="number" id="diameter">';
+        html += '<label>Height (m):</label><input type="number" id="height">';
+      } else if (shape === 'wall') {
+        html += '<label>Length (m):</label><input type="number" id="length">';
+        html += '<label>Height (m):</label><input type="number" id="height">';
+        html += '<label>Thickness (m):</label><input type="number" id="thickness">';
+      }
+      inputsDiv.innerHTML = html;
+    }
+
+    function calculate() {
+      const shape = shapeSelect.value;
+      let volume = 0;
+      if (shape === 'slab' || shape === 'footing') {
+        const l = parseFloat(document.getElementById('length').value);
+        const w = parseFloat(document.getElementById('width').value);
+        const d = parseFloat(document.getElementById('depth').value);
+        if (isNaN(l) || isNaN(w) || isNaN(d)) {
+          resultDiv.textContent = "⚠ Please enter all dimensions.";
+          return;
+        }
+        volume = l * w * d;
+      } else if (shape === 'column') {
+        const dia = parseFloat(document.getElementById('diameter').value);
+        const h = parseFloat(document.getElementById('height').value);
+        if (isNaN(dia) || isNaN(h)) {
+          resultDiv.textContent = "⚠ Please enter all dimensions.";
+          return;
+        }
+        const radius = dia / 2;
+        volume = Math.PI * radius * radius * h;
+      } else if (shape === 'wall') {
+        const l = parseFloat(document.getElementById('length').value);
+        const h = parseFloat(document.getElementById('height').value);
+        const t = parseFloat(document.getElementById('thickness').value);
+        if (isNaN(l) || isNaN(h) || isNaN(t)) {
+          resultDiv.textContent = "⚠ Please enter all dimensions.";
+          return;
+        }
+        volume = l * h * t;
+      }
+      resultDiv.textContent = "Estimated Concrete Volume: " + volume.toFixed(2) + " m³";
+    }
+
+    shapeSelect.addEventListener('change', renderInputs);
+    renderInputs();
+  </script>
+</body>
+</html>
